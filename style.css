@@ -1,0 +1,127 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Animated soft background glow */
+body::before {
+    content: "";
+    position: absolute;
+    width: 70vmax;
+    height: 70vmax;
+    background: radial-gradient(circle, #00f5ff33, transparent 70%);
+    animation: moveGlow 8s infinite alternate ease-in-out;
+    filter: blur(120px);
+}
+
+@keyframes moveGlow {
+    from { transform: translate(-10%, -10%); }
+    to { transform: translate(10%, 10%); }
+}
+
+.wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clock-container {
+    width: min(90%, 600px);
+    padding: 4px;
+    border-radius: 25px;
+    background: linear-gradient(45deg, #00f5ff, #ff00c8, #00ff88);
+    background-size: 300% 300%;
+    animation: borderAnimation 6s ease infinite;
+}
+
+@keyframes borderAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.clock {
+    padding: clamp(20px, 5vw, 60px);
+    border-radius: 22px;
+    backdrop-filter: blur(20px);
+    background: rgba(0, 0, 0, 0.6);
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
+    transition: 0.4s ease;
+}
+
+.clock:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 60px rgba(0, 255, 255, 0.6);
+}
+
+.time {
+    font-size: clamp(2rem, 8vw, 5rem);
+    letter-spacing: clamp(2px, 0.5vw, 6px);
+    text-shadow: 0 0 15px #00f5ff, 0 0 35px #00f5ff;
+    word-wrap: break-word;
+}
+
+.date {
+    margin-top: clamp(10px, 2vw, 20px);
+    font-size: clamp(0.8rem, 2.5vw, 1.4rem);
+    color: #ccc;
+    letter-spacing: clamp(1px, 0.3vw, 3px);
+}
+/* AM/PM */
+.ampm {
+    font-size: clamp(0.8rem, 2vw, 1.2rem);
+    margin-left: 10px;
+    color: #00f5ff;
+}
+
+/* Format Switch */
+.format-switch {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.format-switch button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transition: 0.3s ease;
+}
+
+.format-switch button:hover {
+    background: #00f5ff;
+    color: #000;
+}
+
+.format-switch .active {
+    background: #00f5ff;
+    color: #000;
+}
+
+/* Extra small devices */
+@media (max-width: 350px) {
+    .clock {
+        padding: 15px;
+    }
+}

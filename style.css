@@ -82,46 +82,11 @@ body::before {
     color: #ccc;
     letter-spacing: clamp(1px, 0.3vw, 3px);
 }
-/* AM/PM */
-.ampm {
-    font-size: clamp(0.8rem, 2vw, 1.2rem);
-    margin-left: 10px;
-    color: #00f5ff;
-}
-
-/* Format Switch */
-.format-switch {
-    margin-top: 25px;
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.format-switch button {
-    padding: 10px 20px;
-    font-size: 0.9rem;
-    border-radius: 20px;
-    border: none;
-    cursor: pointer;
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
-    transition: 0.3s ease;
-}
-
-.format-switch button:hover {
-    background: #00f5ff;
-    color: #000;
-}
-
-.format-switch .active {
-    background: #00f5ff;
-    color: #000;
-}
 
 /* Extra small devices */
 @media (max-width: 350px) {
     .clock {
         padding: 15px;
     }
+
 }
